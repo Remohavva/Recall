@@ -1,0 +1,15 @@
+services:
+  recall:
+    build: .
+    env_file: .env
+    environment:
+      STORE: sqlite
+      HOST: 0.0.0.0
+      SQLITE_PATH: /app/data/recall.sqlite
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - recall_data:/app/data
+    restart: unless-stopped
+volumes:
+  recall_data:

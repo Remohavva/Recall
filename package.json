@@ -1,0 +1,1 @@
+{"name":"recall-independent","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"start":"node --env-file-if-exists=.env server.mjs","test":"node --test test/*.test.mjs","keys":"node scripts/keys.mjs","build":"node scripts/build.mjs"},"dependencies":{"web-push":"^3.6.7"}}

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+.vercel/
+dist/
+migration-backup.json
+*.sqlite*
