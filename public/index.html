@@ -1,7 +1,435 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183e36"><title>Recall — Your personal radar</title><link rel="manifest" href="/manifest.webmanifest"><style>
 *{box-sizing:border-box} :root{--bg:#f6f8f7;--paper:#fff;--ink:#172c27;--muted:#667670;--line:#dce5e1;--green:#205a46;--mint:#d9eddf;--soft:#eef4f0;--shadow:0 8px 30px #173d2b08}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #78ac8d;outline-offset:2px}button:disabled{opacity:.5;cursor:default}button{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:9px 14px;font-weight:600;white-space:nowrap}button:hover{background:var(--soft)}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#194735}.danger{color:#ae3e35}.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{background:#183e36;color:#f1f7f2;padding:30px 19px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 12px 35px;font-size:26px;font-weight:800;letter-spacing:-1.2px}.logo{width:38px;height:38px;background:#d6eddd;color:#183e36;border-radius:12px;display:grid;place-items:center}.logo svg{width:24px;height:24px}nav{display:grid;gap:5px}nav button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:none;color:#c5d9d0;padding:12px;font-weight:500}nav button:hover,nav button.active{background:#ffffff16;color:white}nav button.active{box-shadow:inset 3px 0 #b4dcbb}nav svg{width:19px;height:19px}.side-end{margin-top:auto;padding:14px 12px;border-top:1px solid #ffffff24}.side-end strong{font-size:14px}.side-end p{font-size:13px;color:#b5cfc3;margin:4px 0 0}.main{padding:35px clamp(22px,4vw,60px);max-width:1450px;width:100%;margin:auto;align-self:start}.topbar{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:32px}.crumb{font-size:14px;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}.top-actions button{display:flex;gap:6px;align-items:center}.top-actions svg{width:18px}.avatar{border-radius:50%;width:38px;height:38px;background:#e3ece5;display:grid;place-items:center;font-weight:700}.hero{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:25px}.hero h1{font-size:clamp(27px,3vw,37px);letter-spacing:-1.3px;margin:0;line-height:1.15}.hero p{margin:.5em 0 0;color:var(--muted)}.date{color:var(--muted);font-size:14px;white-space:nowrap}.composer{background:linear-gradient(115deg,#e1f0e5,#f1f7f2);border:1px solid #c9dfd2;border-radius:17px;padding:24px;box-shadow:var(--shadow);margin-bottom:26px}.composer h2{font-size:20px;margin:0 0 5px;display:flex;gap:10px;align-items:center}.composer h2 svg{width:21px}.composer p{color:#4e6b5c;margin:0 0 15px;font-size:15px}.prompt{display:flex;align-items:center;background:white;border:1px solid #bfd4c7;border-radius:12px;padding:7px;gap:8px}.prompt textarea{border:0;resize:vertical;min-height:52px;max-height:120px;width:100%;padding:10px;outline:none;font-size:16px}.prompt button{align-self:center}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.examples button{font-size:13px;padding:6px 11px;background:#ffffff88;border-color:#c8ddd0;color:#34634d;font-weight:500}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:19px;text-align:left;box-shadow:var(--shadow)}.stat .head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}.stat svg{width:19px;color:#58846d}.stat strong{font-size:32px;letter-spacing:-1px;font-weight:750;display:block;margin:6px 0 0}.split{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:18px;margin:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.section-head button{border:0;color:var(--green);padding:5px 9px;font-size:14px}.empty{padding:34px 14px;text-align:center;color:var(--muted);display:grid;justify-items:center;gap:8px}.empty .bubble{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--green);margin-bottom:4px}.empty svg{width:24px}.empty strong{color:var(--ink);font-size:16px}.empty p{font-size:14px;margin:0;max-width:260px}.empty button{margin-top:7px}.tracker{display:flex;align-items:start;gap:12px;padding:15px 0;border-top:1px solid var(--line)}.tracker:first-child{border-top:0;padding-top:0}.tile-icon{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#e5efe8;color:var(--green);display:grid;place-items:center}.tile-icon svg{width:20px;height:20px}.tile-content{flex:1;min-width:0}.tile-content h3{font-size:16px;margin:0;overflow-wrap:anywhere}.tile-content p{margin:4px 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.pill{display:inline-flex;font-size:12px;padding:3px 8px;border-radius:20px;background:var(--soft);color:#416b52;font-weight:650}.pill.paused{background:#fcf1d7;color:#856222}.pill.completed{background:#eef0ef;color:#63736a}.tile-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.tile-actions button{font-size:13px;padding:5px 9px}.filterbar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}.filterbar input{flex:1;min-width:160px}.filterbar input, .filterbar select,input,textarea,select{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:10px 12px;min-width:0}.alert{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:start}.alert:first-child{border-top:0}.alert p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}.alert h3{margin:0;font-size:16px}.alert a{color:var(--green);font-weight:600}.alert.read{opacity:.68}.source{font-size:13px}.note{background:#fff6dc;border:1px solid #ead9a2;color:#75581e;border-radius:10px;padding:13px;margin-bottom:18px;font-size:14px}.muted{color:var(--muted)}.setting{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}.setting:first-child{border:0}.setting p{margin:4px 0;font-size:14px;color:var(--muted)}.setting strong{font-size:16px}dialog{width:min(580px,calc(100vw - 28px));border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px #193e3655;max-height:90dvh;padding:24px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#122e2b80;backdrop-filter:blur(3px)}dialog h2{margin:0;font-size:24px}dialog .intro{margin:6px 0 18px;color:var(--muted);font-size:14px}form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight:650}form textarea{min-height:76px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.toast{position:fixed;right:20px;bottom:22px;border-radius:11px;background:#183e36;color:white;padding:13px 20px;z-index:9;max-width:85vw;box-shadow:0 8px 32px #183e3640}.toast:empty{display:none}.error{color:#a33a31}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar-grid .day{min-height:85px;padding:8px;border:1px solid var(--line);border-radius:7px;font-size:14px}.calendar-grid .day.today{border-color:var(--green);background:#e5efe8}.calendar-grid .dow{text-align:center;color:var(--muted);font-size:13px;padding:4px}.calendar-grid .event{font-size:12px;display:block;background:var(--mint);border:0;border-radius:4px;color:#204a39;overflow:hidden;text-overflow:ellipsis;padding:3px;margin-top:4px;max-width:100%;text-align:left}.mobile-nav{display:none}
 @media(max-width:950px){.shell{grid-template-columns:190px 1fr}.main{padding:25px}.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.sidebar{padding:24px 12px}}@media(max-width:650px){.shell{display:block}.sidebar{display:none}.main{padding:20px 16px 96px}.topbar{margin-bottom:24px}.hero{align-items:start;flex-direction:column;gap:6px}.hero h1{font-size:29px}.top-actions .new-label{display:none}.composer{padding:17px}.prompt{flex-wrap:wrap}.prompt textarea{min-height:75px;flex:1 0 100%}.prompt button{width:100%}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:27px}.panel{padding:16px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:7px 5px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:white;z-index:4}.mobile-nav button{display:grid;justify-items:center;gap:3px;font-size:11px;padding:5px 7px;border:0;color:#63776e;background:transparent}.mobile-nav button.active{color:var(--green);background:var(--soft)}.mobile-nav svg{width:20px;height:20px}.date{font-size:13px}.row2{grid-template-columns:1fr}.calendar-grid .day{min-height:62px;padding:3px}.calendar-grid .event{font-size:10px}.toast{bottom:85px}}
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo" data-icon="radar"></span>Recall<span style="color:#b2dbb9">.</span></div><nav id="nav"></nav><div class="side-end"><strong>Personal workspace</strong><p>Independent personal workspace</p></div></aside><main class="main"><header class="topbar"><span class="crumb" id="crumb">Workspace / Overview</span><div class="top-actions"><button id="inboxShortcut" aria-label="Inbox" data-icon="bell"></button><button class="primary" id="newBtn"><span data-icon="plus"></span><span class="new-label">New reminder</span></button><div class="avatar" title="Personal workspace">R</div></div></header><div id="content" aria-live="polite"><div class="panel">Loading your workspace…</div></div></main></div><nav class="mobile-nav" id="mobileNav"></nav><dialog id="editor"><div class="section-head"><h2 id="dialogTitle">New reminder</h2><button type="button" id="closeDialog" aria-label="Close">✕</button></div><p class="intro" id="editorIntro">Review your reminder before saving.</p><form id="entryForm"><label>Title<input name="title" required maxlength="160"></label><label>What should Recall look for or remind you about?<textarea name="query" required maxlength="3000"></textarea></label><div class="row2"><label>Type<select name="kind"><option value="tracker">Internet tracker</option><option value="scheduled">Scheduled reminder</option></select></label><label>Category<select name="category"></select></label></div><div class="row2"><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label id="intervalLabel">Check interval<select name="interval_minutes"><option value="15">Every 15 minutes</option><option value="60">Hourly</option><option value="360">Every 6 hours</option><option value="720">Every 12 hours</option><option value="1440">Daily</option></select></label></div><div id="dateFields" class="row2" hidden><label>Due date and time (IST)<input type="datetime-local" name="due"></label><label>Repeat<select name="recurrence"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div><label>Source URL (optional)<input type="url" name="source_url" placeholder="https://official-website.com"></label><div class="form-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save reminder</button></div><div id="formError" class="error" role="alert"></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
+
+/* Recall mobile upgrade */
+
+.sidebar nav {
+  min-height:0;
+  overflow-y:auto;
+}
+
+.side-end {
+  flex-shrink:0;
+}
+
+#mobileMenuLinks {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+#mobileMenuLinks button {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-align:left;
+  white-space:normal;
+  min-height:52px;
+}
+
+#mobileMenuLinks svg {
+  width:22px;
+  height:22px;
+  flex-shrink:0;
+  color:var(--green);
+}
+
+#mobileMenuLinks button.current {
+  background:var(--soft);
+  border-color:#91b9a0;
+}
+
+#mobileMenu .section-head {
+  margin-bottom:16px;
+}
+
+#mobileMenu .section-head button {
+  font-size:22px;
+  min-width:44px;
+  min-height:44px;
+}
+
+@media(max-width:760px) {
+
+  .shell {
+    display:block;
+  }
+
+  .sidebar {
+    display:none;
+  }
+
+  .main {
+    padding:12px 14px calc(
+      92px + env(safe-area-inset-bottom,0px)
+    );
+  }
+
+  .topbar {
+    position:sticky;
+    top:0;
+    z-index:3;
+    background:var(--bg);
+    margin:0 -14px 20px;
+    padding:10px 14px;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .crumb {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:12px;
+  }
+
+  .top-actions {
+    flex-shrink:0;
+    gap:6px;
+  }
+
+  .top-actions button {
+    min-height:44px;
+    min-width:44px;
+    justify-content:center;
+    padding:8px;
+  }
+
+  .top-actions .new-label {
+    display:none;
+  }
+
+  .avatar {
+    display:none;
+  }
+
+  .hero {
+    align-items:start;
+    flex-direction:column;
+    gap:5px;
+    margin-bottom:20px;
+  }
+
+  .hero h1 {
+    font-size:28px;
+    letter-spacing:-.7px;
+  }
+
+  .hero p {
+    font-size:14px;
+    overflow-wrap:anywhere;
+  }
+
+  .date {
+    white-space:normal;
+  }
+
+  .composer {
+    padding:16px;
+    margin-bottom:18px;
+  }
+
+  .prompt {
+    flex-wrap:wrap;
+  }
+
+  .prompt textarea {
+    min-height:76px;
+    flex:1 0 100%;
+  }
+
+  .prompt button {
+    width:100%;
+    min-height:44px;
+  }
+
+  .examples button {
+    min-height:36px;
+    white-space:normal;
+  }
+
+  .stats {
+    gap:9px;
+    margin-bottom:20px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .stat {
+    padding:12px;
+    min-width:0;
+    white-space:normal;
+  }
+
+  .stat .head {
+    gap:5px;
+    font-size:12px;
+  }
+
+  .stat strong {
+    font-size:27px;
+  }
+
+  .split {
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+
+  .panel {
+    padding:15px;
+    overflow-wrap:anywhere;
+  }
+
+  .section-head {
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .section-head h2 {
+    min-width:0;
+    flex:1;
+  }
+
+  .section-head button {
+    min-height:44px;
+    white-space:normal;
+    font-size:13px;
+  }
+
+  .tile-icon {
+    flex-basis:34px;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+  }
+
+  .tile-icon svg {
+    width:18px;
+    height:18px;
+  }
+
+  .tracker,.alert {
+    gap:9px;
+    padding:13px 0;
+  }
+
+  .tile-actions {
+    gap:6px;
+    align-items:center;
+  }
+
+  .tile-actions button,
+  .tile-actions a {
+    min-height:40px;
+    display:inline-flex;
+    align-items:center;
+    padding:7px 9px;
+    font-size:13px;
+  }
+
+  .setting {
+    gap:9px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .setting>div {
+    flex:1 1 150px;
+    min-width:0;
+  }
+
+  .setting button {
+    min-height:44px;
+    max-width:100%;
+    white-space:normal;
+  }
+
+  .setting progress {
+    max-width:32%;
+  }
+
+  .filterbar {
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .filterbar input:not([type=checkbox]) {
+    flex:1 0 100%;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+  }
+
+  .filterbar input[type=checkbox] {
+    flex:none;
+    min-width:0;
+    width:18px;
+    height:18px;
+    margin:0;
+  }
+
+  .filterbar label {
+    min-height:44px;
+  }
+
+  .filterbar select {
+    flex:1 1 120px;
+    min-width:0;
+    max-width:100%;
+    min-height:44px;
+  }
+
+  input,select,textarea {
+    font-size:16px;
+    max-width:100%;
+  }
+
+  .calendar-grid {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:3px;
+  }
+
+  .calendar-grid .day {
+    min-width:0;
+    min-height:60px;
+    padding:3px;
+    font-size:12px;
+  }
+
+  .calendar-grid .dow {
+    padding:2px;
+    font-size:11px;
+    min-width:0;
+  }
+
+  .calendar-grid .event {
+    font-size:10px;
+    min-height:28px;
+    max-width:100%;
+  }
+
+  .mobile-nav {
+    position:fixed;
+    inset:auto 0 0;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:3px;
+    padding:6px 5px calc(
+      6px + env(safe-area-inset-bottom,0px)
+    );
+    border-top:1px solid var(--line);
+    background:var(--paper);
+    z-index:4;
+  }
+
+  .mobile-nav button {
+    position:relative;
+    min-width:0;
+    min-height:52px;
+    display:grid;
+    justify-items:center;
+    align-content:center;
+    gap:3px;
+    font-size:10px;
+    padding:5px 2px;
+    border:0;
+    box-shadow:none;
+    color:#63776e;
+    background:transparent;
+  }
+
+  .mobile-nav button.active {
+    background:var(--soft);
+    color:var(--green);
+    font-weight:750;
+    box-shadow:none;
+  }
+
+  .mobile-nav svg {
+    width:21px;
+    height:21px;
+  }
+
+  .mobile-count {
+    position:absolute;
+    right:10%;
+    top:1px;
+    background:var(--green);
+    color:white;
+    font-size:10px;
+    padding:1px 5px;
+    border-radius:10px;
+  }
+
+  dialog#editor,
+  dialog#mobileMenu {
+    position:fixed;
+    inset:auto 0 0;
+    margin:0;
+    width:100%;
+    max-width:100%;
+    max-height:calc(100dvh - 16px);
+    border-radius:20px 20px 0 0;
+    padding:20px 16px calc(
+      18px + env(safe-area-inset-bottom,0px)
+    );
+    overflow-y:auto;
+  }
+
+  .row2 {
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  #dateFields[hidden] {
+    display:none;
+  }
+
+  .form-actions {
+    position:sticky;
+    bottom:0;
+    background:var(--paper);
+    padding:10px 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+
+  .form-actions button {
+    min-height:48px;
+    white-space:normal;
+  }
+
+  #entryForm input,
+  #entryForm select {
+    min-height:44px;
+    width:100%;
+  }
+
+  #closeDialog {
+    min-width:44px;
+    min-height:44px;
+  }
+
+  #askQuestion {
+    min-height:120px;
+  }
+
+  #askSubmit {
+    min-height:46px;
+    width:100%;
+  }
+
+  .toast {
+    left:12px;
+    right:12px;
+    bottom:calc(
+      78px + env(safe-area-inset-bottom,0px)
+    );
+    max-width:none;
+    font-size:14px;
+  }
+}
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo" data-icon="radar"></span>Recall<span style="color:#b2dbb9">.</span></div><nav id="nav"></nav><div class="side-end"><strong>Personal workspace</strong><p>Independent personal workspace</p></div></aside><main class="main"><header class="topbar"><span class="crumb" id="crumb">Workspace / Overview</span><div class="top-actions"><button id="inboxShortcut" aria-label="Inbox" data-icon="bell"></button><button class="primary" id="newBtn" aria-label="New reminder"><span data-icon="plus"></span><span class="new-label">New reminder</span></button><div class="avatar" title="Personal workspace">R</div></div></header><div id="content" aria-live="polite"><div class="panel">Loading your workspace…</div></div></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"></nav><dialog id="mobileMenu" aria-labelledby="mobileMenuTitle"><div class="section-head"><h2 id="mobileMenuTitle">More from Recall</h2><button id="closeMobileMenu" aria-label="Close menu">Close</button></div><div id="mobileMenuLinks"></div></dialog><dialog id="editor"><div class="section-head"><h2 id="dialogTitle">New reminder</h2><button type="button" id="closeDialog" aria-label="Close">✕</button></div><p class="intro" id="editorIntro">Review your reminder before saving.</p><form id="entryForm"><label>Title<input name="title" required maxlength="160"></label><label>What should Recall look for or remind you about?<textarea name="query" required maxlength="3000"></textarea></label><div class="row2"><label>Type<select name="kind"><option value="tracker">Internet tracker</option><option value="scheduled">Scheduled reminder</option></select></label><label>Category<select name="category"></select></label></div><div class="row2"><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label id="intervalLabel">Check interval<select name="interval_minutes"><option value="15">Every 15 minutes</option><option value="60">Hourly</option><option value="360">Every 6 hours</option><option value="720">Every 12 hours</option><option value="1440">Daily</option></select></label></div><div id="dateFields" class="row2" hidden><label>Due date and time (IST)<input type="datetime-local" name="due"></label><label>Repeat<select name="recurrence"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div><label>Source URL (optional)<input type="url" name="source_url" placeholder="https://official-website.com"></label><div class="form-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save reminder</button></div><div id="formError" class="error" role="alert"></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
 const icons={radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 12v.01"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',inbox:'<path d="M4 4h16l2 12v4H2v-4zM2 16h6l2 2h4l2-2h6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v5l3 2"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/>',plus:'<path d="M12 5v14M5 12h14"/>',spark:'<path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/>',music:'<path d="M9 18V5l11-2v13M9 10l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/>',ticket:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 8v2M15 12v2M15 16v1"/>',bag:'<rect x="4" y="7" width="16" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/>',briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/>',plane:'<path d="m3 13 7-1V3a2 2 0 0 1 4 0v9l7 1v3l-7-1v5l3 1v1l-5-1-5 1v-1l3-1v-5l-7 1z"/>',book:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16"/>'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(icons[k]||icons.radar)+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
@@ -18,7 +446,83 @@ function toast(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=
 async function api(path,b){let r=await fetch(path,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});let d=await r.json();if(r.status===401){location.href='/login.html';throw Error('Please sign in.')}if(!r.ok||d.error)throw Error(d.error||'Request failed');return d}
 async function refresh(){try{state=await api('/api/state');loading=false;render()}catch(e){loading=false;content.innerHTML='<div class="note">Could not load your workspace. '+esc(e.message)+' <button id="retry">Retry</button></div>';$('#retry').onclick=refresh}}
 function go(x){page=x;filter='';statusFilter='all';render();window.scrollTo(0,0)}
-function nav(){let buttons=navs.map(([n,i])=>'<button class="'+(page===n?'active':'')+'" data-page="'+n+'">'+icon(i)+esc(n)+(n==='Inbox'&&state.alerts.some(a=>!a.read_at)?' <span class="pill">'+state.alerts.filter(a=>!a.read_at).length+'</span>':'')+'</button>');$('#nav').innerHTML=buttons.join('');$('#mobileNav').innerHTML=buttons.filter((_,i)=>[0,1,2,4,6].includes(i)).join('');$('#crumb').textContent='Workspace / '+page}
+
+function renderMobileNav() {
+
+  const primary = [
+    'Overview',
+    'Reminders',
+    'Trackers',
+    'Inbox'
+  ];
+
+  const unread=state.alerts.filter(
+    a=>!a.read_at
+  ).length;
+
+  icons.more =
+    '<circle cx="5" cy="12" r="1.5"/>'+ 
+    '<circle cx="12" cy="12" r="1.5"/>'+
+    '<circle cx="19" cy="12" r="1.5"/>';
+
+  const mobile=primary.map(name=>{
+
+    const item=navs.find(([n])=>n===name);
+
+    if(!item)return '';
+
+    return '<button class="'+
+      (page===name?'active':'')+
+      '" data-page="'+esc(name)+
+      '" aria-current="'+
+      (page===name?'page':'false')+
+      '">'+
+
+      icon(item[1])+
+
+      '<span>'+
+      (name==='Overview'?'Home':esc(name))+
+      '</span>'+
+
+      (
+        name==='Inbox'&&unread
+          ? '<span class="mobile-count">'+
+            (unread>99?'99+':unread)+
+            '</span>'
+          : ''
+      )+
+
+      '</button>';
+
+  }).join('');
+
+  $('#mobileNav').innerHTML=mobile+
+
+    '<button id="mobileMore" aria-haspopup="dialog" class="'+
+
+    (!primary.includes(page)?'active':'')+
+
+    '">'+icon('more')+
+
+    '<span>More</span></button>';
+
+  $('#mobileMenuLinks').innerHTML=
+
+    navs.filter(([n])=>!primary.includes(n))
+
+    .map(([n,i])=>
+
+      '<button data-page="'+esc(n)+
+
+      '" class="'+(page===n?'current':'')+'">'+
+
+      icon(i)+
+
+      '<span>'+esc(n)+'</span></button>'
+
+    ).join('');
+}
+function nav(){let buttons=navs.map(([n,i])=>'<button class="'+(page===n?'active':'')+'" data-page="'+n+'">'+icon(i)+esc(n)+(n==='Inbox'&&state.alerts.some(a=>!a.read_at)?' <span class="pill">'+state.alerts.filter(a=>!a.read_at).length+'</span>':'')+'</button>');$('#nav').innerHTML=buttons.join('');renderMobileNav();$('#crumb').textContent='Workspace / '+page}
 function empty(i,t,d,action){return '<div class="empty"><div class="bubble">'+icon(i)+'</div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p>'+(action?'<button data-new="'+action+'">Create '+(action==='tracker'?'a tracker':'a reminder')+'</button>':'')+'</div>'}
 function head(t,desc){return '<div class="hero"><div><h1>'+esc(t)+'</h1><p>'+esc(desc)+'</p></div><div class="date">'+new Intl.DateTimeFormat('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'}).format(new Date())+'</div></div>'}
 function tile(r){let is=r.kind==='tracker';let desc=is?(r.last_checked?'Last check '+format(r.last_checked):'Waiting for first research check'):(format(r.due_at)+(r.recurrence==='none'?'':' · '+r.recurrence));return '<article class="tracker"><div class="tile-icon">'+icon(ci[r.category]||'radar')+'</div><div class="tile-content"><h3>'+esc(r.title)+'</h3><p>'+esc(desc)+'</p><span class="pill '+esc(r.status)+'">'+esc(r.status==='active'?(is?'Active tracker':'Scheduled'):r.status)+'</span> <span class="muted" style="font-size:13px">'+esc(r.category)+' · '+esc(r.priority)+'</span><div class="tile-actions"><button data-edit="'+r.id+'">Edit</button>'+(r.status==='active'?'<button data-action="pause" data-id="'+r.id+'">Pause</button>':'<button data-action="resume" data-id="'+r.id+'">Resume</button>')+(is?'<button data-action="check" data-id="'+r.id+'">Queue check</button>':'<button data-action="snooze" data-id="'+r.id+'">Snooze 10m</button>')+(r.status!=='completed'?'<button data-action="complete" data-id="'+r.id+'">Complete</button>':'')+'<button class="danger" data-action="delete" data-id="'+r.id+'">Delete</button></div></div></article>'}
@@ -557,7 +1061,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
 
       return;
     }
-if(d.page){go(d.page);return}if(d.example){$('#prompt').value=d.example;$('#prompt').focus();return}if(d.new){openEditor(d.new);return}if(d.edit){let r=state.reminders.find(x=>x.id===d.edit);if(r)openEditor(r.kind,'',r);return}if(b.id==='interpret'){let q=$('#prompt').value.trim();if(!q){toast('Enter what you want Recall to remember.');return}let kind=/\b(remind me|every|tomorrow|appointment)\b/i.test(q)&&!/when|whenever|opens|price/i.test(q)?'scheduled':'tracker';b.disabled=true;b.textContent='Interpreting…';try{let suggestion=await api('/api/interpret',{query:q});openEditor(kind,q,null,suggestion)}catch(e){toast('AI unavailable — review the manual suggestion.');openEditor(kind,q)}finally{b.disabled=false;b.textContent='Create reminder'}return}if(d.action){if(d.action==='delete'&&!confirm('Delete this reminder and its history?'))return;try{await api('/api/action',{id:d.id,action:d.action});await refresh();toast(d.action==='check'?'Queued for the next research run.':'Reminder updated')}catch(e){toast(e.message)}return}if(d.read){await api('/api/read',{id:d.read});await refresh();return}if(b.id==='prevMonth'||b.id==='nextMonth'){month=new Date(month.getFullYear(),month.getMonth()+(b.id==='prevMonth'?-1:1),1);render()}if(b.id==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='recall-backup.json';a.click();URL.revokeObjectURL(u)}if(b.id==='enableNotifications'){try{if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw Error('Web Push requires a supported secure browser.');const config=await api('/api/config');if(!config.pushKey)throw Error('Configure VAPID keys in your backend first.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notification permission not granted.');await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=config.pushKey.replace(/-/g,'+').replace(/_/g,'/');const raw=atob(k+'='.repeat((4-k.length%4)%4));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}await api('/api/push/subscribe',sub.toJSON());toast('This browser is registered for push notifications.')}catch(e){toast(e.message)}}if(b.id==='import')$('#importFile').click();if(b.id==='logout'){await api('/api/logout',{});location.href='/login.html'}});
+if(b.id==='mobileMore'){$('#mobileMenu').showModal();return}if(b.id==='closeMobileMenu'){$('#mobileMenu').close();return}if(d.page){if($('#mobileMenu').open)$('#mobileMenu').close();go(d.page);return}if(d.example){$('#prompt').value=d.example;$('#prompt').focus();return}if(d.new){openEditor(d.new);return}if(d.edit){let r=state.reminders.find(x=>x.id===d.edit);if(r)openEditor(r.kind,'',r);return}if(b.id==='interpret'){let q=$('#prompt').value.trim();if(!q){toast('Enter what you want Recall to remember.');return}let kind=/\b(remind me|every|tomorrow|appointment)\b/i.test(q)&&!/when|whenever|opens|price/i.test(q)?'scheduled':'tracker';b.disabled=true;b.textContent='Interpreting…';try{let suggestion=await api('/api/interpret',{query:q});openEditor(kind,q,null,suggestion)}catch(e){toast('AI unavailable — review the manual suggestion.');openEditor(kind,q)}finally{b.disabled=false;b.textContent='Create reminder'}return}if(d.action){if(d.action==='delete'&&!confirm('Delete this reminder and its history?'))return;try{await api('/api/action',{id:d.id,action:d.action});await refresh();toast(d.action==='check'?'Queued for the next research run.':'Reminder updated')}catch(e){toast(e.message)}return}if(d.read){await api('/api/read',{id:d.read});await refresh();return}if(b.id==='prevMonth'||b.id==='nextMonth'){month=new Date(month.getFullYear(),month.getMonth()+(b.id==='prevMonth'?-1:1),1);render()}if(b.id==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='recall-backup.json';a.click();URL.revokeObjectURL(u)}if(b.id==='enableNotifications'){try{if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw Error('Web Push requires a supported secure browser.');const config=await api('/api/config');if(!config.pushKey)throw Error('Configure VAPID keys in your backend first.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notification permission not granted.');await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=config.pushKey.replace(/-/g,'+').replace(/_/g,'/');const raw=atob(k+'='.repeat((4-k.length%4)%4));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}await api('/api/push/subscribe',sub.toJSON());toast('This browser is registered for push notifications.')}catch(e){toast(e.message)}}if(b.id==='import')$('#importFile').click();if(b.id==='logout'){await api('/api/logout',{});location.href='/login.html'}});
 document.addEventListener('input',e=>{if(e.target.id==='filter'){let pos=e.target.selectionStart;filter=e.target.value;render();$('#filter').focus();$('#filter').setSelectionRange(pos,pos)}});
 document.addEventListener('change',async e=>{if(e.target.id==='importFile'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());const r=await api('/api/import',d);await refresh();toast('Imported '+r.imported+' reminders.')}catch(e){toast(e.message)}}if(e.target.id==='statusFilter'){statusFilter=e.target.value;render()}});
 
@@ -592,5 +1096,5 @@ document.addEventListener('input',e=>{
     askQuestion=e.target.value;
   }
 });
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});refresh();setInterval(async()=>{if(dialog.open||document.activeElement?.matches('input,textarea,select'))return;await refresh()},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});refresh();setInterval(async()=>{if(dialog.open||$('#mobileMenu')?.open||document.activeElement?.matches('input,textarea,select'))return;await refresh()},60000);
 </script></body></html>
