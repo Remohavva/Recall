@@ -8,7 +8,7 @@ document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.i
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cats=['Concerts','Sports','Career','Travel','Shopping','Education','Finance','Personal','Other'];
 const ci={Concerts:'music',Sports:'ticket',Career:'briefcase',Travel:'plane',Shopping:'bag',Education:'book',Finance:'clock',Personal:'clock',Other:'radar'};
-const navs=[['Overview','home'],['Reminders','clock'],['Trackers','radar'],['Calendar','calendar'],['Inbox','inbox'],['History','history'],['Settings','settings']];
+const navs=[['Overview','home'],['Reminders','clock'],['Trackers','radar'],['Calendar','calendar'],['Inbox','inbox'],['History','history'],['Settings','settings'],['Archive','book']];
 let page='Overview',state={reminders:[],alerts:[],checks:[]},loading=true,editing=null,filter='',statusFilter='all',month=new Date(),toastTimer;
 const $=s=>document.querySelector(s),content=$('#content'),form=$('#entryForm'),dialog=$('#editor');
 form.elements.category.innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');
@@ -112,12 +112,235 @@ function opportunityPanel() {
     '</section>';
 }
 
+
+let archiveQuery='';
+let archiveCategory='all';
+let archiveDays=0;
+let archiveSaved=false;
+let archiveLimit=50;
+
+function archiveCategoryOf(a) {
+  return a.category ||
+    state.reminders.find(r=>r.id===a.reminder_id)?.category ||
+    'Other';
+}
+
+function archiveSource(url) {
+  try {
+    const u=new URL(url);
+
+    return u.protocol==='https:' &&
+      !u.username &&
+      !u.password
+      ? u.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+function archiveResults() {
+
+  const terms=archiveQuery
+    .toLowerCase()
+    .trim()
+    .split(/ +/)
+    .filter(Boolean);
+
+  const cutoff=Date.now()-archiveDays*86400000;
+
+  const items=state.alerts.filter(a=>{
+
+    if(
+      !String(a.dedup_key||'').startsWith('match:')
+    ) return false;
+
+    const category=archiveCategoryOf(a);
+
+    if(
+      archiveCategory!=='all' &&
+      category!==archiveCategory
+    ) return false;
+
+    if(
+      archiveDays &&
+      a.created_at<cutoff
+    ) return false;
+
+    if(
+      archiveSaved &&
+      !a.saved_at
+    ) return false;
+
+    const text=[
+      a.title,
+      a.message,
+      a.evidence,
+      a.source_url,
+      category
+    ].join(' ').toLowerCase();
+
+    return terms.every(q=>text.includes(q));
+
+  }).sort((a,b)=>b.created_at-a.created_at);
+
+  return '<div class="section-head"><h2>' +
+    items.length +
+    ' discoveries</h2></div>' +
+
+    (
+      items.length
+        ? items.slice(0,archiveLimit).map(a=>{
+
+          const url=archiveSource(a.source_url);
+          const category=archiveCategoryOf(a);
+
+          return '<article class="alert">' +
+            '<div class="tile-icon">' +
+            icon(ci[category]||'book') +
+            '</div>' +
+            '<div class="tile-content">' +
+
+            '<h3>' + esc(a.title) + '</h3>' +
+
+            '<span class="pill">' +
+            esc(category) +
+            '</span> ' +
+
+            '<span class="muted">' +
+            esc(format(a.created_at)) +
+            '</span>' +
+
+            '<p style="white-space:pre-line">' +
+            esc(a.message) +
+            '</p>' +
+
+            (
+              a.evidence
+                ? '<details><summary>Source evidence</summary>' +
+                  '<p class="source">' +
+                  esc(a.evidence) +
+                  '</p></details>'
+                : ''
+            ) +
+
+            '<div class="tile-actions">' +
+
+            (
+              url
+                ? '<a target="_blank" rel="noopener noreferrer" href="' +
+                  esc(url) +
+                  '">Original source</a>'
+                : ''
+            ) +
+
+            '<button data-archive-save="' +
+            esc(a.id) +
+            '" data-saved="' +
+            (!a.saved_at) +
+            '">' +
+
+            (
+              a.saved_at
+                ? 'Remove bookmark'
+                : 'Bookmark'
+            ) +
+
+            '</button></div></div></article>';
+
+        }).join('')
+
+        : empty(
+            'book',
+            'No matching discoveries',
+            'Try another search or wait for verified updates.'
+          )
+    ) +
+
+    (
+      items.length>archiveLimit
+        ? '<button id="archiveMore">Show more</button>'
+        : ''
+    );
+}
+
+function archivePage() {
+
+  const option=(value,label,current)=>
+    '<option value="' +
+    esc(value) +
+    '"' +
+    (
+      String(current)===String(value)
+        ? ' selected'
+        : ''
+    ) +
+    '>' + esc(label) + '</option>';
+
+  return head(
+    'Knowledge archive',
+    'Find and revisit verified information.'
+  ) +
+
+    '<section class="panel">' +
+    '<div class="filterbar" style="flex-wrap:wrap">' +
+
+    '<input id="archiveQuery" ' +
+    'aria-label="Search discoveries" ' +
+    'placeholder="Search topics, keywords, sources..." ' +
+    'value="' +
+    esc(archiveQuery) +
+    '">' +
+
+    '<select id="archiveCategory" aria-label="Category">' +
+
+    option('all','All categories',archiveCategory) +
+
+    cats.map(c=>
+      option(c,c,archiveCategory)
+    ).join('') +
+
+    '</select>' +
+
+    '<select id="archiveDays" aria-label="Date range">' +
+
+    option(0,'All dates',archiveDays) +
+    option(7,'Last 7 days',archiveDays) +
+    option(30,'Last 30 days',archiveDays) +
+
+    '</select>' +
+
+    '<label style="display:flex;gap:6px;align-items:center">' +
+
+    '<input type="checkbox" id="archiveSaved"' +
+
+    (archiveSaved?' checked':'') +
+
+    '> Bookmarks only</label></div>' +
+
+    '<div id="archiveResults">' +
+    archiveResults() +
+    '</div></section>';
+}
+
+function refreshArchiveResults() {
+  archiveLimit=50;
+
+  const target=$('#archiveResults');
+
+  if(target) {
+    target.innerHTML=archiveResults();
+  }
+}
 function render(){nav();if(loading)return;let active=state.reminders.filter(r=>r.status==='active'),trackers=active.filter(r=>r.kind==='tracker'),scheduled=active.filter(r=>r.kind==='scheduled').sort((a,b)=>a.due_at-b.due_at),unread=state.alerts.filter(a=>!a.read_at),today=scheduled.filter(r=>dateKey(r.due_at)===dateKey(Date.now()));let a='';
 if(page==='Overview'){a=head('Good to see you, Ramu.','Keep track of what matters, without checking everything yourself.')+'<section class="composer"><h2>'+icon('spark')+'What should I remember?</h2><p>Describe a reminder or something you want Recall to research.</p><div class="prompt"><textarea id="prompt" placeholder="Tell me when Hyderabad concert tickets open…"></textarea><button class="primary" id="interpret">Create reminder</button></div><div class="examples"><button data-example="Notify me when IPL tickets open in Hyderabad">IPL tickets</button><button data-example="Find newly opened funded international opportunities for me">Funded opportunities</button><button data-example="Notify me when iPhone 16 costs less than ₹45,000">Price drop</button></div></section><div class="stats">'+[['Due today',today.length,'calendar','Calendar'],['Active trackers',trackers.length,'radar','Trackers'],['Upcoming',scheduled.length,'clock','Reminders'],['New alerts',unread.length,'bell','Inbox']].map(([l,n,i,p])=>'<button class="stat" data-page="'+p+'"><div class="head">'+l+icon(i)+'</div><strong>'+n+'</strong></button>').join('')+'</div><div class="split"><section class="panel"><div class="section-head"><h2>Active trackers</h2><button data-page="Trackers">View all</button></div>'+(trackers.length?trackers.slice(0,4).map(tile).join(''):empty('radar','Keep an eye on anything','Add a topic, announcement, product or event to start tracking.','tracker'))+'</section><section class="panel"><div class="section-head"><h2>Upcoming reminders</h2><button data-page="Reminders">View all</button></div>'+(scheduled.length?scheduled.slice(0,4).map(tile).join(''):empty('calendar','Nothing scheduled','Add payments, appointments or important dates.','scheduled'))+'</section><section class="panel" style="grid-column:1/-1"><div class="section-head"><h2>Latest discoveries</h2><button data-page="Inbox">Open inbox</button></div>'+(state.alerts.length?state.alerts.slice(0,3).map(alert).join(''):empty('inbox','You’re all caught up','Confirmed discoveries and due reminders will appear here.'))+'</section></div>'}
 if(page==='Overview')a+=dailyBriefPanel();
 if(page==='Overview')a+=opportunityPanel();
 if(page==='Reminders'||page==='Trackers'){let is=page==='Trackers',items=state.reminders.filter(r=>r.kind===(is?'tracker':'scheduled')).filter(r=>(statusFilter==='all'||r.status===statusFilter)&&[r.title,r.query,r.category].join(' ').toLowerCase().includes(filter.toLowerCase()));a=head(page,is?'Research topics, announcements and live information.':'Manage dates, recurring tasks and personal deadlines.')+'<div class="panel"><div class="section-head"><h2>'+items.length+' '+(is?'trackers':'reminders')+'</h2><button class="primary" data-new="'+(is?'tracker':'scheduled')+'">+ Add '+(is?'tracker':'reminder')+'</button></div><div class="filterbar"><input id="filter" placeholder="Search..." value="'+esc(filter)+'"><select id="statusFilter">'+['all','active','paused','completed'].map(v=>'<option value="'+v+'" '+(v===statusFilter?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'+ (items.length?items.map(tile).join(''):empty(is?'radar':'clock','No matching '+page.toLowerCase(),'Create a new item or change your filters.',is?'tracker':'scheduled'))+'</div>'}
+if(page==='Overview')a+='<div class="panel" style="margin-top:20px"><div class="section-head"><h2>Knowledge archive</h2><button data-page="Archive">Open archive</button></div></div>';
 if(page==='Inbox')a=head('Inbox','New and previously discovered information, with original sources.')+'<div class="panel"><div class="section-head"><h2>'+unread.length+' unread alerts</h2><button data-read="all">Mark all read</button></div>'+(state.alerts.length?state.alerts.map(alert).join(''):empty('inbox','No alerts yet','New verified discoveries and scheduled reminders will appear here.'))+'</div>';
+if(page==='Inbox')a+='<div class="panel" style="margin-top:20px"><button data-page="Archive">Search knowledge archive</button></div>';
+if(page==='Archive')a=archivePage();
 if(page==='History')a=head('Check history','See which checks succeeded, found a match or could not complete.')+'<div class="panel">'+(state.checks.length?state.checks.map(c=>'<article class="tracker"><div class="tile-icon">'+icon('history')+'</div><div class="tile-content"><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p><span class="pill">'+esc(c.status.replace('_',' '))+'</span> <span class="muted" style="font-size:13px">'+format(c.checked_at)+'</span></div></article>').join(''):empty('history','No checks recorded','Research runs appear here after the background worker records a result.'))+'</div>';
 if(page==='Settings')a=head('Settings','Manage your private workspace and data.')+'<div class="panel"><div class="setting"><div><strong>Time zone</strong><p>All reminder times are displayed in India Standard Time.</p></div>Asia/Kolkata</div><div class="setting"><div><strong>Independent storage</strong><p>Reminders and history are saved to your own database.</p></div><span class="pill">Connected</span></div><div class="setting"><div><strong>Research scheduling</strong><p>The local process or Supabase Cron runs minute checks. Research matches are saved with evidence and original source links.</p></div><button data-page="Trackers">Manage</button></div><div class="setting"><div><strong>Browser alerts</strong><p>Enable push notifications for this browser when supported. Your own backend sends alerts.</p></div><button id="enableNotifications">Enable</button></div><div class="setting"><div><strong>Export data</strong><p>Download your reminders, alerts and history as JSON.</p></div><button id="export">Export</button></div><div class="setting"><div><strong>Import data</strong><p>Restore a Recall JSON backup without replacing existing records.</p></div><button id="import">Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><div class="setting"><div><strong>Sign out</strong><p>End your session on this device.</p></div><button id="logout">Sign out</button></div></div>';
 if(page==='Settings')a+=quotaPanel();
@@ -130,6 +353,37 @@ function openEditor(kind='tracker',q='',r=null,suggest=null){editing=r?.id||null
 form.elements.kind.onchange=updateKind;$('#closeDialog').onclick=$('#cancelDialog').onclick=()=>dialog.close();$('#newBtn').onclick=()=>openEditor();$('#inboxShortcut').onclick=()=>go('Inbox');
 form.onsubmit=async e=>{e.preventDefault();let b=Object.fromEntries(new FormData(form));b.interval_minutes=Number(b.interval_minutes);b.due_at=b.due?Date.parse(b.due+'+05:30'):null;b.id=editing;try{await api(editing?'/api/update':'/api/create',b);dialog.close();await refresh();toast(editing?'Reminder updated':'Reminder saved')}catch(e){$('#formError').textContent=e.message}};
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+    if(d.archiveSave) {
+      b.disabled=true;
+
+      try {
+        await api('/api/bookmark',{
+          id:d.archiveSave,
+          saved:d.saved==='true'
+        });
+
+        await refresh();
+
+        toast(
+          d.saved==='true'
+            ? 'Discovery bookmarked'
+            : 'Bookmark removed'
+        );
+
+      } catch(e) {
+        toast(e.message);
+        b.disabled=false;
+      }
+
+      return;
+    }
+
+    if(b.id==='archiveMore') {
+      archiveLimit+=50;
+      $('#archiveResults').innerHTML=archiveResults();
+      return;
+    }
+
     if(d.opportunity) {
       b.disabled = true;
 
@@ -153,5 +407,31 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
 if(d.page){go(d.page);return}if(d.example){$('#prompt').value=d.example;$('#prompt').focus();return}if(d.new){openEditor(d.new);return}if(d.edit){let r=state.reminders.find(x=>x.id===d.edit);if(r)openEditor(r.kind,'',r);return}if(b.id==='interpret'){let q=$('#prompt').value.trim();if(!q){toast('Enter what you want Recall to remember.');return}let kind=/\b(remind me|every|tomorrow|appointment)\b/i.test(q)&&!/when|whenever|opens|price/i.test(q)?'scheduled':'tracker';b.disabled=true;b.textContent='Interpreting…';try{let suggestion=await api('/api/interpret',{query:q});openEditor(kind,q,null,suggestion)}catch(e){toast('AI unavailable — review the manual suggestion.');openEditor(kind,q)}finally{b.disabled=false;b.textContent='Create reminder'}return}if(d.action){if(d.action==='delete'&&!confirm('Delete this reminder and its history?'))return;try{await api('/api/action',{id:d.id,action:d.action});await refresh();toast(d.action==='check'?'Queued for the next research run.':'Reminder updated')}catch(e){toast(e.message)}return}if(d.read){await api('/api/read',{id:d.read});await refresh();return}if(b.id==='prevMonth'||b.id==='nextMonth'){month=new Date(month.getFullYear(),month.getMonth()+(b.id==='prevMonth'?-1:1),1);render()}if(b.id==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='recall-backup.json';a.click();URL.revokeObjectURL(u)}if(b.id==='enableNotifications'){try{if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw Error('Web Push requires a supported secure browser.');const config=await api('/api/config');if(!config.pushKey)throw Error('Configure VAPID keys in your backend first.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notification permission not granted.');await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=config.pushKey.replace(/-/g,'+').replace(/_/g,'/');const raw=atob(k+'='.repeat((4-k.length%4)%4));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}await api('/api/push/subscribe',sub.toJSON());toast('This browser is registered for push notifications.')}catch(e){toast(e.message)}}if(b.id==='import')$('#importFile').click();if(b.id==='logout'){await api('/api/logout',{});location.href='/login.html'}});
 document.addEventListener('input',e=>{if(e.target.id==='filter'){let pos=e.target.selectionStart;filter=e.target.value;render();$('#filter').focus();$('#filter').setSelectionRange(pos,pos)}});
 document.addEventListener('change',async e=>{if(e.target.id==='importFile'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());const r=await api('/api/import',d);await refresh();toast('Imported '+r.imported+' reminders.')}catch(e){toast(e.message)}}if(e.target.id==='statusFilter'){statusFilter=e.target.value;render()}});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='archiveQuery'){
+    archiveQuery=e.target.value;
+    refreshArchiveResults();
+  }
+});
+
+document.addEventListener('change',e=>{
+
+  if(e.target.id==='archiveCategory') {
+    archiveCategory=e.target.value;
+  }
+
+  else if(e.target.id==='archiveDays') {
+    archiveDays=Number(e.target.value);
+  }
+
+  else if(e.target.id==='archiveSaved') {
+    archiveSaved=e.target.checked;
+  }
+
+  else return;
+
+  refreshArchiveResults();
+});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});refresh();setInterval(async()=>{if(dialog.open||document.activeElement?.matches('input,textarea,select'))return;await refresh()},60000);
 </script></body></html>
