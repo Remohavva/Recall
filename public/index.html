@@ -58,8 +58,26 @@ function quotaPanel() {
     '<p class="muted">Recall request counters, not provider billing balances. Limits reset at UTC day/month boundaries.</p></div>';
 }
 
+
+function dailyBriefPanel() {
+  const b = state.alerts.find(a =>
+    String(a.dedup_key || '').startsWith('briefing:')
+  );
+
+  if (!b) return '';
+
+  return '<section class="panel" style="margin-top:20px">' +
+    '<div class="section-head"><h2>Daily briefing</h2>' +
+    '<button data-page="Inbox">Open inbox</button></div>' +
+    '<p class="muted">' + esc(format(b.created_at)) +
+    '</p>' +
+    '<p style="white-space:pre-line;line-height:1.7">' +
+    esc(b.message) +
+    '</p></section>';
+}
 function render(){nav();if(loading)return;let active=state.reminders.filter(r=>r.status==='active'),trackers=active.filter(r=>r.kind==='tracker'),scheduled=active.filter(r=>r.kind==='scheduled').sort((a,b)=>a.due_at-b.due_at),unread=state.alerts.filter(a=>!a.read_at),today=scheduled.filter(r=>dateKey(r.due_at)===dateKey(Date.now()));let a='';
 if(page==='Overview'){a=head('Good to see you, Ramu.','Keep track of what matters, without checking everything yourself.')+'<section class="composer"><h2>'+icon('spark')+'What should I remember?</h2><p>Describe a reminder or something you want Recall to research.</p><div class="prompt"><textarea id="prompt" placeholder="Tell me when Hyderabad concert tickets open…"></textarea><button class="primary" id="interpret">Create reminder</button></div><div class="examples"><button data-example="Notify me when IPL tickets open in Hyderabad">IPL tickets</button><button data-example="Find newly opened funded international opportunities for me">Funded opportunities</button><button data-example="Notify me when iPhone 16 costs less than ₹45,000">Price drop</button></div></section><div class="stats">'+[['Due today',today.length,'calendar','Calendar'],['Active trackers',trackers.length,'radar','Trackers'],['Upcoming',scheduled.length,'clock','Reminders'],['New alerts',unread.length,'bell','Inbox']].map(([l,n,i,p])=>'<button class="stat" data-page="'+p+'"><div class="head">'+l+icon(i)+'</div><strong>'+n+'</strong></button>').join('')+'</div><div class="split"><section class="panel"><div class="section-head"><h2>Active trackers</h2><button data-page="Trackers">View all</button></div>'+(trackers.length?trackers.slice(0,4).map(tile).join(''):empty('radar','Keep an eye on anything','Add a topic, announcement, product or event to start tracking.','tracker'))+'</section><section class="panel"><div class="section-head"><h2>Upcoming reminders</h2><button data-page="Reminders">View all</button></div>'+(scheduled.length?scheduled.slice(0,4).map(tile).join(''):empty('calendar','Nothing scheduled','Add payments, appointments or important dates.','scheduled'))+'</section><section class="panel" style="grid-column:1/-1"><div class="section-head"><h2>Latest discoveries</h2><button data-page="Inbox">Open inbox</button></div>'+(state.alerts.length?state.alerts.slice(0,3).map(alert).join(''):empty('inbox','You’re all caught up','Confirmed discoveries and due reminders will appear here.'))+'</section></div>'}
+if(page==='Overview')a+=dailyBriefPanel();
 if(page==='Reminders'||page==='Trackers'){let is=page==='Trackers',items=state.reminders.filter(r=>r.kind===(is?'tracker':'scheduled')).filter(r=>(statusFilter==='all'||r.status===statusFilter)&&[r.title,r.query,r.category].join(' ').toLowerCase().includes(filter.toLowerCase()));a=head(page,is?'Research topics, announcements and live information.':'Manage dates, recurring tasks and personal deadlines.')+'<div class="panel"><div class="section-head"><h2>'+items.length+' '+(is?'trackers':'reminders')+'</h2><button class="primary" data-new="'+(is?'tracker':'scheduled')+'">+ Add '+(is?'tracker':'reminder')+'</button></div><div class="filterbar"><input id="filter" placeholder="Search..." value="'+esc(filter)+'"><select id="statusFilter">'+['all','active','paused','completed'].map(v=>'<option value="'+v+'" '+(v===statusFilter?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'+ (items.length?items.map(tile).join(''):empty(is?'radar':'clock','No matching '+page.toLowerCase(),'Create a new item or change your filters.',is?'tracker':'scheduled'))+'</div>'}
 if(page==='Inbox')a=head('Inbox','New and previously discovered information, with original sources.')+'<div class="panel"><div class="section-head"><h2>'+unread.length+' unread alerts</h2><button data-read="all">Mark all read</button></div>'+(state.alerts.length?state.alerts.map(alert).join(''):empty('inbox','No alerts yet','New verified discoveries and scheduled reminders will appear here.'))+'</div>';
 if(page==='History')a=head('Check history','See which checks succeeded, found a match or could not complete.')+'<div class="panel">'+(state.checks.length?state.checks.map(c=>'<article class="tracker"><div class="tile-icon">'+icon('history')+'</div><div class="tile-content"><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p><span class="pill">'+esc(c.status.replace('_',' '))+'</span> <span class="muted" style="font-size:13px">'+format(c.checked_at)+'</span></div></article>').join(''):empty('history','No checks recorded','Research runs appear here after the background worker records a result.'))+'</div>';
