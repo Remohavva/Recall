@@ -33,6 +33,20 @@
       "name": "Inbox",
       "short_name": "Inbox",
       "url": "/?page=Inbox"
+    },
+    {
+      "name": "Personal Radar",
+      "short_name": "Radar",
+      "url": "/?page=Radar"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  }
 }
