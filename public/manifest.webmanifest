@@ -1,1 +1,38 @@
-{"name":"Recall — Personal Radar","short_name":"Recall","start_url":"/","display":"standalone","background_color":"#f6f8f7","theme_color":"#183e36","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Recall — Personal Radar",
+  "short_name": "Recall",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#183e36",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask Recall",
+      "short_name": "Ask Recall",
+      "url": "/?page=Ask%20Recall"
+    },
+    {
+      "name": "Trackers",
+      "short_name": "Trackers",
+      "url": "/?page=Trackers"
+    },
+    {
+      "name": "Bookmarks",
+      "short_name": "Bookmarks",
+      "url": "/?page=Bookmarks"
+    },
+    {
+      "name": "Inbox",
+      "short_name": "Inbox",
+      "url": "/?page=Inbox"
+    }
+  ]
+}

@@ -536,15 +536,51 @@
     border-radius:12px;
   }
 }
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo" data-icon="radar"></span>Recall<span style="color:#b2dbb9">.</span></div><nav id="nav"></nav><div class="side-end"><strong>Personal workspace</strong><p>Independent personal workspace</p></div></aside><main class="main"><header class="topbar"><span class="crumb" id="crumb">Workspace / Overview</span><div class="top-actions"><button id="inboxShortcut" aria-label="Inbox" data-icon="bell"></button><button class="primary" id="newBtn" aria-label="New reminder"><span data-icon="plus"></span><span class="new-label">New reminder</span></button><div class="avatar" title="Personal workspace">R</div></div></header><div id="content" aria-live="polite"><div class="panel">Loading your workspace…</div></div></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"></nav><dialog id="mobileMenu" aria-labelledby="mobileMenuTitle"><div class="section-head"><h2 id="mobileMenuTitle">More from Recall</h2><button id="closeMobileMenu" aria-label="Close menu">Close</button></div><div id="mobileMenuLinks"></div></dialog><dialog id="editor"><div class="section-head"><h2 id="dialogTitle">New reminder</h2><button type="button" id="closeDialog" aria-label="Close">✕</button></div><p class="intro" id="editorIntro">Review your reminder before saving.</p><form id="entryForm"><label>Title<input name="title" required maxlength="160"></label><label>What should Recall look for or remind you about?<textarea name="query" required maxlength="3000"></textarea></label><div class="row2"><label>Type<select name="kind"><option value="tracker">Internet tracker</option><option value="scheduled">Scheduled reminder</option></select></label><label>Category<select name="category"></select></label></div><div class="row2"><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label id="intervalLabel">Check interval<select name="interval_minutes"><option value="15">Every 15 minutes</option><option value="60">Hourly</option><option value="360">Every 6 hours</option><option value="720">Every 12 hours</option><option value="1440">Daily</option></select></label></div><div id="dateFields" class="row2" hidden><label>Due date and time (IST)<input type="datetime-local" name="due"></label><label>Repeat<select name="recurrence"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div><label>Source URL (optional)<input type="url" name="source_url" placeholder="https://official-website.com"></label><div class="form-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save reminder</button></div><div id="formError" class="error" role="alert"></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
+
+/* Recall device suite */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111c19;--paper:#1a2924;--ink:#e8f2ec;--muted:#afc0b7;--line:#34483e;--green:#9ed5b4;--mint:#29483a;--soft:#253a31;--shadow:none}
+[data-theme="dark"] .primary{background:#9ed5b4;color:#142d21;border-color:#9ed5b4}
+[data-theme="dark"] .primary:hover{background:#b6e3c8}
+[data-theme="dark"] .composer{background:#21372c;border-color:var(--line)}
+[data-theme="dark"] .prompt,[data-theme="dark"] .mobile-nav{background:var(--paper);border-color:var(--line)}
+[data-theme="dark"] .composer p,[data-theme="dark"] .examples button,[data-theme="dark"] .pill,[data-theme="dark"] .mobile-nav button{color:var(--muted)}
+[data-theme="dark"] .examples button,[data-theme="dark"] .tile-icon,[data-theme="dark"] .avatar,[data-theme="dark"] .calendar-grid .day.today{background:var(--soft);border-color:var(--line)}
+[data-theme="dark"] .calendar-grid .event{color:var(--ink)}
+[data-theme="dark"] .pill.paused,[data-theme="dark"] .note{background:#40341e;color:#f4d997;border-color:#795c30}
+[data-theme="dark"] .pill.completed{background:#303b36;color:#c6d1cb}
+[data-theme="dark"] .error,[data-theme="dark"] .danger{color:#ffaaa2}
+[data-theme="dark"] a{color:var(--green)}
+[data-theme="dark"] .mobile-nav button.active{color:var(--green)}
+.dashboard-hidden{display:none!important}
+.dashboard-single{grid-template-columns:1fr!important}
+.device-panel{margin-top:16px}
+.device-options{display:grid;gap:10px;margin:12px 0}
+.device-options label{display:flex;gap:9px;align-items:center;font-weight:500}
+.device-options input{width:18px;height:18px;accent-color:#438768}
+.device-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tracker-action-toggle{display:none}
+@media(max-width:760px){
+ .swipe-tracker{touch-action:pan-y}
+ .swipe-tracker .tile-actions{display:none}
+ .swipe-tracker.actions-open .tile-actions{display:flex}
+ .tracker-action-toggle{display:inline-flex;align-items:center;min-height:44px;margin-top:7px;font-size:13px}
+ .swipe-tracker .tile-actions button,.device-buttons button{min-height:44px}
+ .device-panel select{max-width:100%}
+ .top-actions{gap:5px}
+ .top-actions button{min-width:42px;padding:8px}
+ .top-actions .avatar{display:none}
+}
+
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo" data-icon="radar"></span>Recall<span style="color:#b2dbb9">.</span></div><nav id="nav"></nav><div class="side-end"><strong>Personal workspace</strong><p>Independent personal workspace</p></div></aside><main class="main"><header class="topbar"><span class="crumb" id="crumb">Workspace / Overview</span><div class="top-actions"><button data-page="Ask Recall" aria-label="Ask Recall" title="Ask Recall" data-icon="spark"></button><button id="inboxShortcut" aria-label="Inbox" data-icon="bell"></button><button class="primary" id="newBtn" aria-label="New reminder"><span data-icon="plus"></span><span class="new-label">New reminder</span></button><div class="avatar" title="Personal workspace">R</div></div></header><div id="content" aria-live="polite"><div class="panel">Loading your workspace…</div></div></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"></nav><dialog id="mobileMenu" aria-labelledby="mobileMenuTitle"><div class="section-head"><h2 id="mobileMenuTitle">More from Recall</h2><button id="closeMobileMenu" aria-label="Close menu">Close</button></div><div id="mobileMenuLinks"></div></dialog><dialog id="editor"><div class="section-head"><h2 id="dialogTitle">New reminder</h2><button type="button" id="closeDialog" aria-label="Close">✕</button></div><p class="intro" id="editorIntro">Review your reminder before saving.</p><form id="entryForm"><label>Title<input name="title" required maxlength="160"></label><label>What should Recall look for or remind you about?<textarea name="query" required maxlength="3000"></textarea></label><div class="row2"><label>Type<select name="kind"><option value="tracker">Internet tracker</option><option value="scheduled">Scheduled reminder</option></select></label><label>Category<select name="category"></select></label></div><div class="row2"><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label id="intervalLabel">Check interval<select name="interval_minutes"><option value="15">Every 15 minutes</option><option value="60">Hourly</option><option value="360">Every 6 hours</option><option value="720">Every 12 hours</option><option value="1440">Daily</option></select></label></div><div id="dateFields" class="row2" hidden><label>Due date and time (IST)<input type="datetime-local" name="due"></label><label>Repeat<select name="recurrence"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div><label>Source URL (optional)<input type="url" name="source_url" placeholder="https://official-website.com"></label><div class="form-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save reminder</button></div><div id="formError" class="error" role="alert"></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
 const icons={radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 12v.01"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',inbox:'<path d="M4 4h16l2 12v4H2v-4zM2 16h6l2 2h4l2-2h6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v5l3 2"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/>',plus:'<path d="M12 5v14M5 12h14"/>',spark:'<path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/>',music:'<path d="M9 18V5l11-2v13M9 10l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/>',ticket:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 8v2M15 12v2M15 16v1"/>',bag:'<rect x="4" y="7" width="16" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/>',briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/>',plane:'<path d="m3 13 7-1V3a2 2 0 0 1 4 0v9l7 1v3l-7-1v5l3 1v1l-5-1-5 1v-1l3-1v-5l-7 1z"/>',book:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16"/>'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(icons[k]||icons.radar)+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cats=['Concerts','Sports','Career','Travel','Shopping','Education','Finance','Personal','Other'];
 const ci={Concerts:'music',Sports:'ticket',Career:'briefcase',Travel:'plane',Shopping:'bag',Education:'book',Finance:'clock',Personal:'clock',Other:'radar'};
-const navs=[['Overview','home'],['Reminders','clock'],['Trackers','radar'],['Calendar','calendar'],['Inbox','inbox'],['History','history'],['Settings','settings'],['Archive','book'],['Ask Recall','spark']];
-let page='Overview',state={reminders:[],alerts:[],checks:[]},loading=true,editing=null,filter='',statusFilter='all',month=new Date(),toastTimer;
+const navs=[['Overview','home'],['Reminders','clock'],['Trackers','radar'],['Calendar','calendar'],['Inbox','inbox'],['History','history'],['Settings','settings'],['Archive','book'],['Ask Recall','spark'],['Bookmarks','book']];
+const initialPage=new URLSearchParams(location.search).get('page');
+let page=navs.some(([name])=>name===initialPage)?initialPage:'Overview',state={reminders:[],alerts:[],checks:[]},loading=true,editing=null,filter='',statusFilter='all',month=new Date(),toastTimer;
 const $=s=>document.querySelector(s),content=$('#content'),form=$('#entryForm'),dialog=$('#editor');
 form.elements.category.innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');
 const format=t=>t?new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(t)):'Not checked yet';
@@ -552,7 +588,7 @@ const dateKey=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'
 function toast(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4200)}
 async function api(path,b){let r=await fetch(path,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});let d=await r.json();if(r.status===401){location.href='/login.html';throw Error('Please sign in.')}if(!r.ok||d.error)throw Error(d.error||'Request failed');return d}
 async function refresh(){try{state=await api('/api/state');loading=false;render()}catch(e){loading=false;content.innerHTML='<div class="note">Could not load your workspace. '+esc(e.message)+' <button id="retry">Retry</button></div>';$('#retry').onclick=refresh}}
-function go(x){page=x;filter='';statusFilter='all';render();window.scrollTo(0,0)}
+function go(x){if(x==='Bookmarks'&&page!==x){archiveQuery='';archiveCategory='all';archiveDays=0;archiveLimit=50;}page=x;filter='';statusFilter='all';render();window.scrollTo(0,0)}
 
 function renderMobileNav() {
 
@@ -632,7 +668,7 @@ function renderMobileNav() {
 function nav(){let buttons=navs.map(([n,i])=>'<button class="'+(page===n?'active':'')+'" data-page="'+n+'">'+icon(i)+esc(n)+(n==='Inbox'&&state.alerts.some(a=>!a.read_at)?' <span class="pill">'+state.alerts.filter(a=>!a.read_at).length+'</span>':'')+'</button>');$('#nav').innerHTML=buttons.join('');renderMobileNav();$('#crumb').textContent='Workspace / '+page}
 function empty(i,t,d,action){return '<div class="empty"><div class="bubble">'+icon(i)+'</div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p>'+(action?'<button data-new="'+action+'">Create '+(action==='tracker'?'a tracker':'a reminder')+'</button>':'')+'</div>'}
 function head(t,desc){return '<div class="hero"><div><h1>'+esc(t)+'</h1><p>'+esc(desc)+'</p></div><div class="date">'+new Intl.DateTimeFormat('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'}).format(new Date())+'</div></div>'}
-function tile(r){let is=r.kind==='tracker';let desc=is?(r.last_checked?'Last check '+format(r.last_checked):'Waiting for first research check'):(format(r.due_at)+(r.recurrence==='none'?'':' · '+r.recurrence));return '<article class="tracker"><div class="tile-icon">'+icon(ci[r.category]||'radar')+'</div><div class="tile-content"><h3>'+esc(r.title)+'</h3><p>'+esc(desc)+'</p><span class="pill '+esc(r.status)+'">'+esc(r.status==='active'?(is?'Active tracker':'Scheduled'):r.status)+'</span> <span class="muted" style="font-size:13px">'+esc(r.category)+' · '+esc(r.priority)+'</span><div class="tile-actions"><button data-edit="'+r.id+'">Edit</button>'+(r.status==='active'?'<button data-action="pause" data-id="'+r.id+'">Pause</button>':'<button data-action="resume" data-id="'+r.id+'">Resume</button>')+(is?'<button data-action="check" data-id="'+r.id+'">Queue check</button>':'<button data-action="snooze" data-id="'+r.id+'">Snooze 10m</button>')+(r.status!=='completed'?'<button data-action="complete" data-id="'+r.id+'">Complete</button>':'')+'<button class="danger" data-action="delete" data-id="'+r.id+'">Delete</button></div></div></article>'}
+function tile(r){let is=r.kind==='tracker';let desc=is?(r.last_checked?'Last check '+format(r.last_checked):'Waiting for first research check'):(format(r.due_at)+(r.recurrence==='none'?'':' · '+r.recurrence));return '<article class="tracker swipe-tracker"><div class="tile-icon">'+icon(ci[r.category]||'radar')+'</div><div class="tile-content"><h3>'+esc(r.title)+'</h3><p>'+esc(desc)+'</p><span class="pill '+esc(r.status)+'">'+esc(r.status==='active'?(is?'Active tracker':'Scheduled'):r.status)+'</span> <span class="muted" style="font-size:13px">'+esc(r.category)+' · '+esc(r.priority)+'</span><button class="tracker-action-toggle" data-tracker-toggle="1" aria-expanded="false">Actions</button><div class="tile-actions"><button data-edit="'+r.id+'">Edit</button>'+(r.status==='active'?'<button data-action="pause" data-id="'+r.id+'">Pause</button>':'<button data-action="resume" data-id="'+r.id+'">Resume</button>')+(is?'<button data-action="check" data-id="'+r.id+'">Queue check</button>':'<button data-action="snooze" data-id="'+r.id+'">Snooze 10m</button>')+(r.status!=='completed'?'<button data-action="complete" data-id="'+r.id+'">Complete</button>':'')+'<button class="danger" data-action="delete" data-id="'+r.id+'">Delete</button></div></div></article>'}
 function alert(a){return '<article class="alert '+(a.read_at?'read':'')+'"><div class="tile-icon">'+icon('bell')+'</div><div class="tile-content"><h3>'+esc(a.title)+'</h3><p>'+esc(a.message)+'</p>'+(a.evidence?'<p class="source">'+esc(a.evidence)+'</p>':'')+'<div class="source muted">'+format(a.created_at)+'</div>'+(a.source_url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.source_url)+'">View original source</a>':'')+(!a.read_at?'<div class="tile-actions"><button data-read="'+a.id+'">Mark read</button></div>':'')+'</div></article>'}
 
 function quotaPanel() {
@@ -778,10 +814,7 @@ function archiveResults() {
       a.created_at<cutoff
     ) return false;
 
-    if(
-      archiveSaved &&
-      !a.saved_at
-    ) return false;
+    if((archiveSaved || page==='Bookmarks') && !a.saved_at) return false;
 
     const text=[
       a.title,
@@ -888,10 +921,7 @@ function archivePage() {
     ) +
     '>' + esc(label) + '</option>';
 
-  return head(
-    'Knowledge archive',
-    'Find and revisit verified information.'
-  ) +
+  return head(page==='Bookmarks'?'Bookmarks':'Knowledge archive',page==='Bookmarks'?'Your saved discoveries.':'Find and revisit verified information.') +
 
     '<section class="panel">' +
     '<div class="filterbar" style="flex-wrap:wrap">' +
@@ -925,7 +955,7 @@ function archivePage() {
 
     '<input type="checkbox" id="archiveSaved"' +
 
-    (archiveSaved?' checked':'') +
+    ((archiveSaved||page==='Bookmarks')?' checked':'')+(page==='Bookmarks'?' disabled':'') +
 
     '> Bookmarks only</label></div>' +
 
@@ -1059,6 +1089,94 @@ function askRecallPage() {
         : ''
     );
 }
+
+const deviceKey='recall-device-v1';
+const dashboardSections=['Statistics','Active trackers','Upcoming reminders','Latest discoveries','Daily briefing','Discover for you','Knowledge archive','Ask your knowledge assistant'];
+let devicePrefs={theme:'system',hidden:[]};
+try{
+ const p=JSON.parse(localStorage.getItem(deviceKey)||'{}');
+ if(['light','dark','system'].includes(p.theme))devicePrefs.theme=p.theme;
+ if(Array.isArray(p.hidden))devicePrefs.hidden=p.hidden.filter(x=>dashboardSections.includes(x));
+}catch{}
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyDeviceTheme(){
+ const dark=devicePrefs.theme==='dark'||(devicePrefs.theme==='system'&&systemTheme.matches);
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#111c19':'#183e36');
+}
+function saveDevicePrefs(){
+ try{localStorage.setItem(deviceKey,JSON.stringify(devicePrefs));}
+ catch{toast('Device storage unavailable; preference is temporary.');}
+ applyDeviceTheme();
+}
+applyDeviceTheme();
+systemTheme.addEventListener?.('change',applyDeviceTheme);
+function applyDashboardPreferences(){
+ if(page!=='Overview')return;
+ const stats=content.querySelector('.stats');
+ if(stats)stats.classList.toggle('dashboard-hidden',devicePrefs.hidden.includes('Statistics'));
+ for(const panel of content.querySelectorAll('.panel')){
+  const name=panel.querySelector('h2')?.textContent.trim();
+  if(dashboardSections.includes(name))panel.classList.toggle('dashboard-hidden',devicePrefs.hidden.includes(name));
+ }
+ for(const group of content.querySelectorAll('.split')){
+  const visible=[...group.children].filter(x=>!x.classList.contains('dashboard-hidden')).length;
+  group.classList.toggle('dashboard-hidden',visible===0);
+  group.classList.toggle('dashboard-single',visible===1);
+ }
+}
+function devicePreferencesPanel(){
+ return '<section class="panel device-panel"><h2>Appearance and dashboard</h2>'+
+ '<div class="setting"><div><strong>Theme</strong><p>Choose how Recall looks on this device.</p></div>'+
+ '<select id="deviceTheme" aria-label="Theme">'+['system','light','dark'].map(x=>'<option value="'+x+'"'+(devicePrefs.theme===x?' selected':'')+'>'+x[0].toUpperCase()+x.slice(1)+'</option>').join('')+'</select></div>'+
+ '<strong>Show on home</strong><div class="device-options">'+dashboardSections.map(x=>'<label><input type="checkbox" data-dashboard-section="'+x+'"'+(!devicePrefs.hidden.includes(x)?' checked':'')+'>'+x+'</label>').join('')+'</div>'+
+ '<button id="resetDashboard">Reset dashboard</button></section>'+
+ '<section class="panel device-panel"><h2>Notifications on this device</h2><p id="devicePushStatus" class="muted" role="status">Checking notification settings...</p>'+
+ '<div class="device-buttons"><button id="testDevicePush" disabled>Test notification</button><button id="disableDevicePush" disabled>Disable push</button></div>'+
+ '<p class="muted">Test notification checks local display only. Use Enable above to register for server alerts.</p></section>';
+}
+async function refreshDevicePushStatus(){
+ const status=$('#devicePushStatus'),test=$('#testDevicePush'),disable=$('#disableDevicePush');
+ if(!status)return;
+ if(!('Notification' in window)||!('serviceWorker' in navigator)){status.textContent='Notifications are not supported here.';return;}
+ try{
+  const reg=await navigator.serviceWorker.getRegistration();
+  const sub=await reg?.pushManager?.getSubscription();
+  status.textContent=Notification.permission==='denied'?'Blocked in browser settings.':Notification.permission!=='granted'?'Permission not granted.':sub?'Push subscription exists on this device.':'Permission granted; push not registered.';
+  test.disabled=!(Notification.permission==='granted'&&reg?.active);
+  disable.disabled=!sub;
+ }catch{status.textContent='Could not read notification settings.';}
+}
+function setTrackerActions(card,open){
+ if(!card)return;
+ card.classList.toggle('actions-open',open);
+ card.querySelector('[data-tracker-toggle]')?.setAttribute('aria-expanded',String(open));
+}
+let swipeStart=null;
+document.addEventListener('touchstart',e=>{
+ swipeStart=null;
+ if(!matchMedia('(max-width:760px)').matches||e.touches.length!==1||e.target.closest('button,a,input,textarea,select'))return;
+ const card=e.target.closest('.swipe-tracker');
+ if(card)swipeStart={card,x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!swipeStart||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;
+ if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)setTrackerActions(swipeStart.card,dx<0);
+ swipeStart=null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
+document.addEventListener('change',e=>{
+ if(e.target.id==='deviceTheme'){
+  devicePrefs.theme=e.target.value;saveDevicePrefs();
+ }else if(e.target.dataset.dashboardSection){
+  const name=e.target.dataset.dashboardSection;
+  devicePrefs.hidden=devicePrefs.hidden.filter(x=>x!==name);
+  if(!e.target.checked)devicePrefs.hidden.push(name);
+  saveDevicePrefs();
+ }
+});
+
 function render(){nav();if(loading)return;let active=state.reminders.filter(r=>r.status==='active'),trackers=active.filter(r=>r.kind==='tracker'),scheduled=active.filter(r=>r.kind==='scheduled').sort((a,b)=>a.due_at-b.due_at),unread=state.alerts.filter(a=>!a.read_at),today=scheduled.filter(r=>dateKey(r.due_at)===dateKey(Date.now()));let a='';
 if(page==='Overview'){a=head('Good to see you, Ramu.','Keep track of what matters, without checking everything yourself.')+'<section class="composer"><h2>'+icon('spark')+'What should I remember?</h2><p>Describe a reminder or something you want Recall to research.</p><div class="prompt"><textarea id="prompt" placeholder="Tell me when Hyderabad concert tickets open…"></textarea><button class="primary" id="interpret">Create reminder</button></div><div class="examples"><button data-example="Notify me when IPL tickets open in Hyderabad">IPL tickets</button><button data-example="Find newly opened funded international opportunities for me">Funded opportunities</button><button data-example="Notify me when iPhone 16 costs less than ₹45,000">Price drop</button></div></section><div class="stats">'+[['Due today',today.length,'calendar','Calendar'],['Active trackers',trackers.length,'radar','Trackers'],['Upcoming',scheduled.length,'clock','Reminders'],['New alerts',unread.length,'bell','Inbox']].map(([l,n,i,p])=>'<button class="stat" data-page="'+p+'"><div class="head">'+l+icon(i)+'</div><strong>'+n+'</strong></button>').join('')+'</div><div class="split"><section class="panel"><div class="section-head"><h2>Active trackers</h2><button data-page="Trackers">View all</button></div>'+(trackers.length?trackers.slice(0,4).map(tile).join(''):empty('radar','Keep an eye on anything','Add a topic, announcement, product or event to start tracking.','tracker'))+'</section><section class="panel"><div class="section-head"><h2>Upcoming reminders</h2><button data-page="Reminders">View all</button></div>'+(scheduled.length?scheduled.slice(0,4).map(tile).join(''):empty('calendar','Nothing scheduled','Add payments, appointments or important dates.','scheduled'))+'</section><section class="panel" style="grid-column:1/-1"><div class="section-head"><h2>Latest discoveries</h2><button data-page="Inbox">Open inbox</button></div>'+(state.alerts.length?state.alerts.slice(0,3).map(alert).join(''):empty('inbox','You’re all caught up','Confirmed discoveries and due reminders will appear here.'))+'</section></div>'}
 if(page==='Overview')a+=dailyBriefPanel();
@@ -1068,13 +1186,16 @@ if(page==='Reminders'||page==='Trackers'){let is=page==='Trackers',items=state.r
 if(page==='Overview')a+='<div class="panel" style="margin-top:20px"><div class="section-head"><h2>Knowledge archive</h2><button data-page="Archive">Open archive</button></div></div>';
 if(page==='Inbox')a=head('Inbox','New and previously discovered information, with original sources.')+'<div class="panel"><div class="section-head"><h2>'+unread.length+' unread alerts</h2><button data-read="all">Mark all read</button></div>'+(state.alerts.length?state.alerts.map(alert).join(''):empty('inbox','No alerts yet','New verified discoveries and scheduled reminders will appear here.'))+'</div>';
 if(page==='Inbox')a+='<div class="panel" style="margin-top:20px"><button data-page="Archive">Search knowledge archive</button></div>';
-if(page==='Archive')a=archivePage();
+if(page==='Archive'||page==='Bookmarks')a=archivePage();
 if(page==='Ask Recall')a=askRecallPage();
 if(page==='History')a=head('Check history','See which checks succeeded, found a match or could not complete.')+'<div class="panel">'+(state.checks.length?state.checks.map(c=>'<article class="tracker"><div class="tile-icon">'+icon('history')+'</div><div class="tile-content"><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p><span class="pill">'+esc(c.status.replace('_',' '))+'</span> <span class="muted" style="font-size:13px">'+format(c.checked_at)+'</span></div></article>').join(''):empty('history','No checks recorded','Research runs appear here after the background worker records a result.'))+'</div>';
 if(page==='Settings')a=head('Settings','Manage your private workspace and data.')+'<div class="panel"><div class="setting"><div><strong>Time zone</strong><p>All reminder times are displayed in India Standard Time.</p></div>Asia/Kolkata</div><div class="setting"><div><strong>Independent storage</strong><p>Reminders and history are saved to your own database.</p></div><span class="pill">Connected</span></div><div class="setting"><div><strong>Research scheduling</strong><p>The local process or Supabase Cron runs minute checks. Research matches are saved with evidence and original source links.</p></div><button data-page="Trackers">Manage</button></div><div class="setting"><div><strong>Browser alerts</strong><p>Enable push notifications for this browser when supported. Your own backend sends alerts.</p></div><button id="enableNotifications">Enable</button></div><div class="setting"><div><strong>Export data</strong><p>Download your reminders, alerts and history as JSON.</p></div><button id="export">Export</button></div><div class="setting"><div><strong>Import data</strong><p>Restore a Recall JSON backup without replacing existing records.</p></div><button id="import">Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><div class="setting"><div><strong>Sign out</strong><p>End your session on this device.</p></div><button id="logout">Sign out</button></div></div>';
 if(page==='Settings')a+=quotaPanel();
 if(page==='Calendar'){let year=month.getFullYear(),m=month.getMonth(),start=new Date(year,m,1).getDay(),days=new Date(year,m+1,0).getDate(),cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<div class="dow">'+d+'</div>');for(let i=0;i<start;i++)cells.push('<div></div>');for(let d=1;d<=days;d++){let key=year+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');cells.push('<div class="day '+(key===dateKey(Date.now())?'today':'')+'">'+d+scheduled.filter(r=>dateKey(r.due_at)===key).map(r=>'<button class="event" data-edit="'+r.id+'" title="'+esc(r.title)+'">'+esc(r.title)+'</button>').join('')+'</div>')}a=head('Calendar','Your upcoming reminders by date.')+'<div class="panel"><div class="section-head"><button id="prevMonth">Previous</button><h2>'+month.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</h2><button id="nextMonth">Next</button></div><div class="calendar-grid">'+cells.join('')+'</div></div>'}
+if(page==='Settings')a+=devicePreferencesPanel();
 content.innerHTML=a;
+applyDashboardPreferences();
+if(page==='Settings')refreshDevicePushStatus();
 }
 function classify(q){let l=q.toLowerCase();if(/concert|artist|music|gig/.test(l))return 'Concerts';if(/ipl|cricket|match|sport/.test(l))return 'Sports';if(/internship|scholarship|funded|course|college/.test(l))return 'Education';if(/job|hiring|career/.test(l))return 'Career';if(/price|discount|sale|iphone|buy/.test(l))return 'Shopping';if(/flight|train|travel|trip/.test(l))return 'Travel';if(/emi|payment|bill/.test(l))return 'Finance';return 'Personal'}
 function updateKind(){let is=form.elements.kind.value==='scheduled';$('#dateFields').style.display=is?'grid':'none';$('#intervalLabel').style.display=is?'none':'grid';form.elements.due.required=is}
@@ -1082,6 +1203,33 @@ function openEditor(kind='tracker',q='',r=null,suggest=null){editing=r?.id||null
 form.elements.kind.onchange=updateKind;$('#closeDialog').onclick=$('#cancelDialog').onclick=()=>dialog.close();$('#newBtn').onclick=()=>openEditor();$('#inboxShortcut').onclick=()=>go('Inbox');
 form.onsubmit=async e=>{e.preventDefault();let b=Object.fromEntries(new FormData(form));b.interval_minutes=Number(b.interval_minutes);b.due_at=b.due?Date.parse(b.due+'+05:30'):null;b.id=editing;try{await api(editing?'/api/update':'/api/create',b);dialog.close();await refresh();toast(editing?'Reminder updated':'Reminder saved')}catch(e){$('#formError').textContent=e.message}};
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+
+if(d.trackerToggle){
+ const card=b.closest('.swipe-tracker');
+ setTrackerActions(card,!card.classList.contains('actions-open'));return;
+}
+if(b.id==='resetDashboard'){devicePrefs.hidden=[];saveDevicePrefs();render();return;}
+if(b.id==='testDevicePush'||b.id==='disableDevicePush'){
+ b.disabled=true;
+ try{
+  const reg=await navigator.serviceWorker.getRegistration();
+  if(!reg)throw Error('No service worker registered.');
+  if(b.id==='testDevicePush'){
+   await reg.showNotification('Recall test',{body:'Notifications can display on this device.',icon:'/icon.svg'});
+   toast('Local notification displayed.');
+  }else{
+   const sub=await reg.pushManager.getSubscription();
+   if(sub){
+    await api('/api/push/unsubscribe',{endpoint:sub.endpoint});
+    if(!await sub.unsubscribe())throw Error('Subscription could not be removed locally. Please retry.');
+   }
+   toast('Push disabled for this device.');
+  }
+ }catch(e){toast(e.message);}
+ finally{await refreshDevicePushStatus();}
+ return;
+}
+
     if(b.id==='askSubmit'){
 
       if(askBusy)return;
@@ -1168,7 +1316,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
 
       return;
     }
-if(b.id==='mobileMore'){$('#mobileMenu').showModal();return}if(b.id==='closeMobileMenu'){$('#mobileMenu').close();return}if(d.page){if($('#mobileMenu').open)$('#mobileMenu').close();go(d.page);return}if(d.example){$('#prompt').value=d.example;$('#prompt').focus();return}if(d.new){openEditor(d.new);return}if(d.edit){let r=state.reminders.find(x=>x.id===d.edit);if(r)openEditor(r.kind,'',r);return}if(b.id==='interpret'){let q=$('#prompt').value.trim();if(!q){toast('Enter what you want Recall to remember.');return}let kind=/\b(remind me|every|tomorrow|appointment)\b/i.test(q)&&!/when|whenever|opens|price/i.test(q)?'scheduled':'tracker';b.disabled=true;b.textContent='Interpreting…';try{let suggestion=await api('/api/interpret',{query:q});openEditor(kind,q,null,suggestion)}catch(e){toast('AI unavailable — review the manual suggestion.');openEditor(kind,q)}finally{b.disabled=false;b.textContent='Create reminder'}return}if(d.action){if(d.action==='delete'&&!confirm('Delete this reminder and its history?'))return;try{await api('/api/action',{id:d.id,action:d.action});await refresh();toast(d.action==='check'?'Queued for the next research run.':'Reminder updated')}catch(e){toast(e.message)}return}if(d.read){await api('/api/read',{id:d.read});await refresh();return}if(b.id==='prevMonth'||b.id==='nextMonth'){month=new Date(month.getFullYear(),month.getMonth()+(b.id==='prevMonth'?-1:1),1);render()}if(b.id==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='recall-backup.json';a.click();URL.revokeObjectURL(u)}if(b.id==='enableNotifications'){try{if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw Error('Web Push requires a supported secure browser.');const config=await api('/api/config');if(!config.pushKey)throw Error('Configure VAPID keys in your backend first.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notification permission not granted.');await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=config.pushKey.replace(/-/g,'+').replace(/_/g,'/');const raw=atob(k+'='.repeat((4-k.length%4)%4));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}await api('/api/push/subscribe',sub.toJSON());toast('This browser is registered for push notifications.')}catch(e){toast(e.message)}}if(b.id==='import')$('#importFile').click();if(b.id==='logout'){await api('/api/logout',{});location.href='/login.html'}});
+if(b.id==='mobileMore'){$('#mobileMenu').showModal();return}if(b.id==='closeMobileMenu'){$('#mobileMenu').close();return}if(d.page){if($('#mobileMenu').open)$('#mobileMenu').close();go(d.page);return}if(d.example){$('#prompt').value=d.example;$('#prompt').focus();return}if(d.new){openEditor(d.new);return}if(d.edit){let r=state.reminders.find(x=>x.id===d.edit);if(r)openEditor(r.kind,'',r);return}if(b.id==='interpret'){let q=$('#prompt').value.trim();if(!q){toast('Enter what you want Recall to remember.');return}let kind=/\b(remind me|every|tomorrow|appointment)\b/i.test(q)&&!/when|whenever|opens|price/i.test(q)?'scheduled':'tracker';b.disabled=true;b.textContent='Interpreting…';try{let suggestion=await api('/api/interpret',{query:q});openEditor(kind,q,null,suggestion)}catch(e){toast('AI unavailable — review the manual suggestion.');openEditor(kind,q)}finally{b.disabled=false;b.textContent='Create reminder'}return}if(d.action){if(d.action==='delete'&&!confirm('Delete this reminder and its history?'))return;try{await api('/api/action',{id:d.id,action:d.action});await refresh();toast(d.action==='check'?'Queued for the next research run.':'Reminder updated')}catch(e){toast(e.message)}return}if(d.read){await api('/api/read',{id:d.read});await refresh();return}if(b.id==='prevMonth'||b.id==='nextMonth'){month=new Date(month.getFullYear(),month.getMonth()+(b.id==='prevMonth'?-1:1),1);render()}if(b.id==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='recall-backup.json';a.click();URL.revokeObjectURL(u)}if(b.id==='enableNotifications'){try{if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw Error('Web Push requires a supported secure browser.');const config=await api('/api/config');if(!config.pushKey)throw Error('Configure VAPID keys in your backend first.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notification permission not granted.');await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=config.pushKey.replace(/-/g,'+').replace(/_/g,'/');const raw=atob(k+'='.repeat((4-k.length%4)%4));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}await api('/api/push/subscribe',sub.toJSON());toast('This browser is registered for push notifications.');refreshDevicePushStatus()}catch(e){toast(e.message)}}if(b.id==='import')$('#importFile').click();if(b.id==='logout'){await api('/api/logout',{});location.href='/login.html'}});
 document.addEventListener('input',e=>{if(e.target.id==='filter'){let pos=e.target.selectionStart;filter=e.target.value;render();$('#filter').focus();$('#filter').setSelectionRange(pos,pos)}});
 document.addEventListener('change',async e=>{if(e.target.id==='importFile'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());const r=await api('/api/import',d);await refresh();toast('Imported '+r.imported+' reminders.')}catch(e){toast(e.message)}}if(e.target.id==='statusFilter'){statusFilter=e.target.value;render()}});
 
